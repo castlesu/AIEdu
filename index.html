@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CHEER LED - Bright & Modern LED 전광판</title>
+  
+  <!-- Google Fonts: Inter / Outfit / Playfair Display / Jua / Orbitron -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Orbitron:wght@600;800;900&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Pretendard:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Light Mode Palette - Bright & Modern */
+      --bg-primary: #F4F6FA;
+      --bg-secondary: #FFFFFF;
+      --surface-card: #FFFFFF;
+      --surface-hover: #F0F3F9;
+      --text-primary: #1A1D26;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --border-color: #E2E8F0;
+      
+      /* Vibrant Accent Colors */
+      --accent-mint: #00F5D4;
+      --accent-pink: #FF007F;
+      --accent-blue: #00BBF9;
+      --accent-yellow: #FEE440;
+      --accent-gradient: linear-gradient(135deg, #00F5D4 0%, #00BBF9 50%, #FF007F 100%);
+      --btn-gradient: linear-gradient(135deg, #1A1D26 0%, #32384A 100%);
+      --btn-text: #FFFFFF;
+      
+      /* Shadows */
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+      --shadow-glow: 0 0 24px rgba(0, 245, 212, 0.35);
+      
+      /* UI Layout */
+      --header-height: 56px;
+      --preview-height: 40dvh;
+      --controller-height: calc(100dvh - var(--header-height) - var(--preview-height));
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode Palette - Sleek Cyber Modern */
+      --bg-primary: #0C0E14;
+      --bg-secondary: #141722;
+      --surface-card: #1C2030;
+      --surface-hover: #262B40;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --border-color: #2D334A;
+      
+      --btn-gradient: linear-gradient(135deg, #00F5D4 0%, #00BBF9 100%);
+      --btn-text: #0C0E14;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 32px rgba(0, 245, 212, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Outfit', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Mobile App Container Frame on Desktop */
+    .app-container {
+      width: 100%;
+      height: 100dvh;
+      max-width: 540px;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s ease;
+    }
+
+    @media (min-width: 600px) {
+      body {
+        padding: 16px;
+      }
+      .app-container {
+        height: 94dvh;
+        max-height: 920px;
+        border-radius: 36px;
+        border: 1px solid var(--border-color);
+      }
+    }
+
+    /* Header */
+    .app-header {
+      height: var(--header-height);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 10;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0, 245, 212, 0.4);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-card);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1.15rem;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Top 40% - Live Preview Section */
+    .preview-section {
+      height: var(--preview-height);
+      min-height: 220px;
+      padding: 16px;
+      background: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .preview-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-pink);
+      box-shadow: 0 0 8px var(--accent-pink);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-toggle {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-toggle.active {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--text-primary);
+    }
+
+    /* LED Board Container inside Preview */
+    .led-board-wrapper {
+      flex: 1;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.4), var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* Optional Dot Matrix Grid Overlay */
+    .dot-grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.45) 35%, transparent 36%);
+      background-size: 6px 6px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .led-board-wrapper.grid-on .dot-grid-overlay {
+      opacity: 1;
+    }
+
+    /* LED Screen Area */
+    .led-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .led-text-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+      padding: 0 40px;
+    }
+
+    .led-text {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      transition: color 0.3s ease;
+    }
+
+    /* Font Classes */
+    .font-gothic { font-family: 'Outfit', 'Pretendard', sans-serif; font-weight: 800; }
+    .font-serif { font-family: 'Playfair Display', serif; font-weight: 700; font-style: italic; }
+    .font-cute { font-family: 'Jua', sans-serif; font-weight: 400; }
+    .font-neon { font-family: 'Orbitron', sans-serif; font-weight: 900; letter-spacing: 0.06em; }
+
+    /* Bottom 60% - Controller Section */
+    .controller-section {
+      flex: 1;
+      background: var(--bg-secondary);
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.04);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Scrollable Settings Panel */
+    .settings-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 20px 110px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Custom Scrollbar */
+    .settings-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .settings-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
+    .setting-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setting-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Text Input Box */
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 52px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 0 46px 0 16px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .text-input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(0, 187, 249, 0.15);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 14px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--border-color);
+      color: var(--text-secondary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    /* Quick Preset Chips */
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+
+    .cheer-chip {
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cheer-chip:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-mint);
+      transform: translateY(-1px);
+    }
+
+    /* Font Selector Grid */
+    .font-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .font-card {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-color);
+      background: var(--surface-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .font-card.active {
+      border-color: var(--accent-mint);
+      background: rgba(0, 245, 212, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 245, 212, 0.15);
+    }
+
+    .font-card-title {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .font-card-preview {
+      font-size: 1.15rem;
+    }
+
+    /* Color Palette */
+    .color-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .color-subgroup {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .color-subtitle {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .color-swatch.active {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 3px var(--bg-secondary), 0 0 0 5px var(--text-primary);
+    }
+
+    .custom-color-picker {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border-color);
+      background: var(--surface-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .custom-color-picker input[type="color"] {
+      position: absolute;
+      inset: -10px;
+      width: 60px;
+      height: 60px;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Segmented Controls & Sliders */
+    .segmented-control {
+      display: flex;
+      background: var(--bg-primary);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      gap: 4px;
+    }
+
+    .segment-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .segment-btn.active {
+      background: var(--surface-card);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .custom-slider {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 8px;
+      border-radius: 6px;
+      background: var(--bg-primary);
+      outline: none;
+      border: 1px solid var(--border-color);
+    }
+
+    .custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      border: 3px solid var(--bg-secondary);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--border-color);
+      border-radius: 34px;
+      transition: .3s;
+    }
+
+    .switch-slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      border-radius: 50%;
+      transition: .3s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    input:checked + .switch-slider {
+      background-color: #00F5D4;
+    }
+
+    input:checked + .switch-slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Floating Fixed Bottom Bar */
+    .bottom-action-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 20px 24px 20px;
+      background: linear-gradient(to top, var(--bg-secondary) 75%, transparent 100%);
+      display: flex;
+      z-index: 10;
+    }
+
+    .fullscreen-btn {
+      width: 100%;
+      height: 56px;
+      border-radius: 18px;
+      border: none;
+      background: var(--btn-gradient);
+      color: var(--btn-text);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-glow);
+      transition: all 0.25s ease;
+      letter-spacing: -0.01em;
+    }
+
+    .fullscreen-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0, 245, 212, 0.45);
+    }
+
+    .fullscreen-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* FULLSCREEN IMMERSIVE MODE OVERLAY */
+    .fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .fullscreen-overlay.active {
+      display: flex;
+    }
+
+    .fullscreen-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Close Button inside Fullscreen */
+    .fullscreen-close-btn {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      z-index: 100000;
+      padding: 10px 18px;
+      border-radius: 30px;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.3s ease;
+    }
+
+    .fullscreen-overlay:hover .fullscreen-close-btn {
+      opacity: 1;
+    }
+
+    /* Auto Rotate fallback for Portrait Mobile in Fullscreen */
+    @media screen and (orientation: portrait) {
+      .fullscreen-overlay.rotate-fallback .fullscreen-content {
+        width: 100vh;
+        height: 100vw;
+        transform: rotate(90deg);
+      }
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <span>CHEER LED</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggleBtn" title="라이트/다크 모드 변경">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- Top 40% Live Preview Section -->
+    <section class="preview-section">
+      <div class="preview-header">
+        <div class="preview-title">
+          <span class="live-indicator"></span>
+          <span>LIVE PREVIEW</span>
+        </div>
+        <div class="preview-controls">
+          <button class="pill-toggle active" id="dotGridToggleBtn">도트 그리드 ON</button>
+        </div>
+      </div>
+
+      <!-- LED Board Viewport -->
+      <div class="led-board-wrapper grid-on" id="previewLedBoard" style="background-color: #08080A;">
+        <div class="dot-grid-overlay"></div>
+        <div class="led-screen" id="previewScreen">
+          <div class="led-text-track" id="previewTrack">
+            <span class="led-text font-gothic" id="previewText" style="color: #00F5D4;">MAKE SOME NOISE ⚡</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom 60% Controller Section -->
+    <section class="controller-section">
+      <div class="settings-scroll">
+        
+        <!-- 1. 문구 입력 & 추천 응원 문구 -->
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>응원 문구 입력</span>
+            <span style="font-weight: 500; font-size: 0.75rem; color: var(--text-muted);">실시간 반영</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="text" class="text-input" id="bannerTextInput" value="MAKE SOME NOISE ⚡" placeholder="전광판에 띄울 문구를 입력하세요" maxlength="50">
+            <button class="clear-btn" id="clearTextBtn" title="지우기">✕</button>
+          </div>
+
+          <div class="chips-scroll">
+            <button class="cheer-chip">가보자고! 🔥</button>
+            <button class="cheer-chip">오늘 주인공은 너야 ✨</button>
+            <button class="cheer-chip">우리에겐 승리뿐 🏆</button>
+            <button class="cheer-chip">사랑해 ❤️</button>
+            <button class="cheer-chip">MAKE SOME NOISE ⚡</button>
+            <button class="cheer-chip">소리 질러~~ 🎤</button>
+          </div>
+        </div>
+
+        <!-- 2. 폰트 서체 선택 (4가지 스타일) -->
+        <div class="setting-group">
+          <label class="setting-label"><span>폰트 스타일</span></label>
+          <div class="font-grid">
+            <div class="font-card active" data-font="font-gothic">
+              <span class="font-card-title">모던 고딕 (Modern Gothic)</span>
+              <span class="font-card-preview font-gothic">응원 전광판</span>
+            </div>
+            <div class="font-card" data-font="font-serif">
+              <span class="font-card-title">클래식 명조 (Elegant Serif)</span>
+              <span class="font-card-preview font-serif">응원 전광판</span>
+            </div>
+            <div class="font-card" data-font="font-cute">
+              <span class="font-card-title">아기자기 팝 (Cute Pop)</span>
+              <span class="font-card-preview font-cute">응원 전광판</span>
+            </div>
+            <div class="font-card" data-font="font-neon">
+              <span class="font-card-title">사이버 네온 (Cyber Neon)</span>
+              <span class="font-card-preview font-neon">CHEER UP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 색상 선택기 (글자 색상 / 배경 색상) -->
+        <div class="setting-group color-section">
+          <label class="setting-label"><span>색상 설정 (Color Palette)</span></label>
+          
+          <!-- 글자 색상 -->
+          <div class="color-subgroup">
+            <span class="color-subtitle">글자 색상 (Text Color)</span>
+            <div class="color-swatches" id="textColorSwatches">
+              <div class="color-swatch active" style="background: #00F5D4;" data-color="#00F5D4"></div>
+              <div class="color-swatch" style="background: #FF007F;" data-color="#FF007F"></div>
+              <div class="color-swatch" style="background: #FEE440;" data-color="#FEE440"></div>
+              <div class="color-swatch" style="background: #00BBF9;" data-color="#00BBF9"></div>
+              <div class="color-swatch" style="background: #FFFFFF;" data-color="#FFFFFF"></div>
+              <div class="color-swatch" style="background: #FF6B6B;" data-color="#FF6B6B"></div>
+              <div class="color-swatch" style="background: #A855F7;" data-color="#A855F7"></div>
+              <label class="custom-color-picker" title="직접 색상 선택">
+                <span style="font-size: 1.1rem;">🎨</span>
+                <input type="color" id="customTextColor" value="#00F5D4">
+              </label>
+            </div>
+          </div>
+
+          <!-- 배경 색상 -->
+          <div class="color-subgroup">
+            <span class="color-subtitle">배경 색상 (Background Color)</span>
+            <div class="color-swatches" id="bgColorSwatches">
+              <div class="color-swatch active" style="background: #08080A;" data-color="#08080A"></div>
+              <div class="color-swatch" style="background: #0B132B;" data-color="#0B132B"></div>
+              <div class="color-swatch" style="background: #190019;" data-color="#190019"></div>
+              <div class="color-swatch" style="background: #0D1B1E;" data-color="#0D1B1E"></div>
+              <div class="color-swatch" style="background: #FFFFFF;" data-color="#FFFFFF"></div>
+              <label class="custom-color-picker" title="직접 배경 선택">
+                <span style="font-size: 1.1rem;">🎨</span>
+                <input type="color" id="customBgColor" value="#08080A">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 글자 효과 (Effects) -->
+        <div class="setting-group">
+          <label class="setting-label"><span>글자 효과 (Effects)</span></label>
+          
+          <!-- 스크롤 방향 -->
+          <div class="segmented-control" id="directionSegment">
+            <button class="segment-btn active" data-direction="stop">⏸ 정지</button>
+            <button class="segment-btn" data-direction="left">◀ 좌로 흐름</button>
+            <button class="segment-btn" data-direction="right">▶ 우로 흐름</button>
+          </div>
+
+          <!-- 이동 속도 슬라이더 -->
+          <div class="slider-row">
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); width: 68px;">이동 속도</span>
+            <input type="range" class="custom-slider" id="speedSlider" min="1" max="10" value="4">
+            <span id="speedValueText" style="font-size: 0.8rem; font-weight: 700; width: 28px; text-align: right;">4x</span>
+          </div>
+
+          <!-- 깜빡임(Blink) 효과 토글 & 속도 -->
+          <div class="switch-row">
+            <div>
+              <div style="font-size: 0.88rem; font-weight: 700;">깜빡임 (Blink)</div>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">글자가 리듬감 있게 깜빡입니다</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="blinkToggle">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <!-- 네온사인 발광 (Neon Glow) 토글 & 강도 -->
+          <div class="switch-row">
+            <div>
+              <div style="font-size: 0.88rem; font-weight: 700;">네온 발광 (Neon Glow)</div>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">화려한 네온사인 광원 효과</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="neonToggle" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <!-- 네온 강도 슬라이더 -->
+          <div class="slider-row" id="neonIntensityRow">
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); width: 68px;">글로우 강도</span>
+            <input type="range" class="custom-slider" id="neonIntensitySlider" min="20" max="100" value="75">
+            <span id="neonValueText" style="font-size: 0.8rem; font-weight: 700; width: 34px; text-align: right;">75%</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bottom Floating Action Button -->
+      <div class="bottom-action-bar">
+        <button class="fullscreen-btn" id="startFullscreenBtn">
+          <span>✨ 전체화면 시작</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- FULLSCREEN IMMERSIVE MODE LAYER -->
+  <div class="fullscreen-overlay" id="fullscreenOverlay">
+    <button class="fullscreen-close-btn" id="exitFullscreenBtn">
+      <span>✕ 설정으로 돌아가기</span>
+    </button>
+    <div class="fullscreen-content">
+      <div class="led-board-wrapper grid-on" id="fullLedBoard" style="width:100%; height:100%; border:none; border-radius:0;">
+        <div class="dot-grid-overlay"></div>
+        <div class="led-screen" id="fullScreenArea">
+          <div class="led-text-track" id="fullTrack">
+            <span class="led-text font-gothic" id="fullText">MAKE SOME NOISE ⚡</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       LED Banner Application State & Core Engine
+       ========================================================= */
+    const AppState = {
+      theme: 'light',
+      text: 'MAKE SOME NOISE ⚡',
+      fontClass: 'font-gothic',
+      textColor: '#00F5D4',
+      bgColor: '#08080A',
+      dotGrid: true,
+      direction: 'stop', // 'stop' | 'left' | 'right'
+      speed: 4,
+      blink: false,
+      neon: true,
+      neonIntensity: 75,
+      isFullscreen: false,
+      scrollX: 0
+    };
+
+    // DOM Elements Reference
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const dotGridToggleBtn = document.getElementById('dotGridToggleBtn');
+    const bannerTextInput = document.getElementById('bannerTextInput');
+    const clearTextBtn = document.getElementById('clearTextBtn');
+    
+    // Preview Panel DOM
+    const previewLedBoard = document.getElementById('previewLedBoard');
+    const previewScreen = document.getElementById('previewScreen');
+    const previewTrack = document.getElementById('previewTrack');
+    const previewText = document.getElementById('previewText');
+    
+    // Fullscreen DOM
+    const fullscreenOverlay = document.getElementById('fullscreenOverlay');
+    const fullLedBoard = document.getElementById('fullLedBoard');
+    const fullScreenArea = document.getElementById('fullScreenArea');
+    const fullTrack = document.getElementById('fullTrack');
+    const fullText = document.getElementById('fullText');
+    const startFullscreenBtn = document.getElementById('startFullscreenBtn');
+    const exitFullscreenBtn = document.getElementById('exitFullscreenBtn');
+
+    /* 1. Theme (Light/Dark Mode) Control */
+    themeToggleBtn.addEventListener('click', () => {
+      AppState.theme = AppState.theme === 'light' ? 'dark' : 'light';
+      document.body.setAttribute('data-theme', AppState.theme);
+      themeToggleBtn.textContent = AppState.theme === 'light' ? '🌙' : '☀️';
+    });
+
+    /* 2. Text Input & Preset Chips */
+    bannerTextInput.addEventListener('input', (e) => {
+      AppState.text = e.target.value || ' ';
+      updateDisplayTexts();
+    });
+
+    clearTextBtn.addEventListener('click', () => {
+      bannerTextInput.value = '';
+      AppState.text = ' ';
+      bannerTextInput.focus();
+      updateDisplayTexts();
+    });
+
+    document.querySelectorAll('.cheer-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        bannerTextInput.value = chip.textContent;
+        AppState.text = chip.textContent;
+        updateDisplayTexts();
+      });
+    });
+
+    /* 3. Font Style Selection */
+    document.querySelectorAll('.font-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.font-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        AppState.fontClass = card.getAttribute('data-font');
+        updateFontStyles();
+      });
+    });
+
+    /* 4. Color Pickers */
+    // Text Color Swatches
+    document.querySelectorAll('#textColorSwatches .color-swatch').forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        document.querySelectorAll('#textColorSwatches .color-swatch').forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+        AppState.textColor = swatch.getAttribute('data-color');
+        updateColors();
+      });
+    });
+
+    document.getElementById('customTextColor').addEventListener('input', (e) => {
+      document.querySelectorAll('#textColorSwatches .color-swatch').forEach(s => s.classList.remove('active'));
+      AppState.textColor = e.target.value;
+      updateColors();
+    });
+
+    // Background Color Swatches
+    document.querySelectorAll('#bgColorSwatches .color-swatch').forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        document.querySelectorAll('#bgColorSwatches .color-swatch').forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+        AppState.bgColor = swatch.getAttribute('data-color');
+        updateColors();
+      });
+    });
+
+    document.getElementById('customBgColor').addEventListener('input', (e) => {
+      document.querySelectorAll('#bgColorSwatches .color-swatch').forEach(s => s.classList.remove('active'));
+      AppState.bgColor = e.target.value;
+      updateColors();
+    });
+
+    /* 5. Dot Matrix Grid Toggle */
+    dotGridToggleBtn.addEventListener('click', () => {
+      AppState.dotGrid = !AppState.dotGrid;
+      dotGridToggleBtn.classList.toggle('active', AppState.dotGrid);
+      dotGridToggleBtn.textContent = AppState.dotGrid ? '도트 그리드 ON' : '도트 그리드 OFF';
+      previewLedBoard.classList.toggle('grid-on', AppState.dotGrid);
+      fullLedBoard.classList.toggle('grid-on', AppState.dotGrid);
+    });
+
+    /* 6. Effect Controls */
+    // Scroll Direction Segment
+    document.querySelectorAll('#directionSegment .segment-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#directionSegment .segment-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        AppState.direction = btn.getAttribute('data-direction');
+        AppState.scrollX = 0; // reset scroll position when direction changes
+      });
+    });
+
+    // Speed Slider
+    const speedSlider = document.getElementById('speedSlider');
+    const speedValueText = document.getElementById('speedValueText');
+    speedSlider.addEventListener('input', (e) => {
+      AppState.speed = parseInt(e.target.value, 10);
+      speedValueText.textContent = AppState.speed + 'x';
+    });
+
+    // Blink Toggle
+    document.getElementById('blinkToggle').addEventListener('change', (e) => {
+      AppState.blink = e.target.checked;
+      updateEffects();
+    });
+
+    // Neon Glow Toggle & Intensity
+    document.getElementById('neonToggle').addEventListener('change', (e) => {
+      AppState.neon = e.target.checked;
+      updateEffects();
+    });
+
+    document.getElementById('neonIntensitySlider').addEventListener('input', (e) => {
+      AppState.neonIntensity = parseInt(e.target.value, 10);
+      document.getElementById('neonValueText').textContent = AppState.neonIntensity + '%';
+      updateEffects();
+    });
+
+    /* =========================================================
+       State Synchronization Helpers
+       ========================================================= */
+    function updateDisplayTexts() {
+      previewText.textContent = AppState.text;
+      fullText.textContent = AppState.text;
+    }
+
+    function updateFontStyles() {
+      // Remove all font classes
+      ['font-gothic', 'font-serif', 'font-cute', 'font-neon'].forEach(cls => {
+        previewText.classList.remove(cls);
+        fullText.classList.remove(cls);
+      });
+      previewText.classList.add(AppState.fontClass);
+      fullText.classList.add(AppState.fontClass);
+    }
+
+    function updateColors() {
+      // Board Background
+      previewLedBoard.style.backgroundColor = AppState.bgColor;
+      fullLedBoard.style.backgroundColor = AppState.bgColor;
+      
+      // Text Color
+      previewText.style.color = AppState.textColor;
+      fullText.style.color = AppState.textColor;
+      
+      updateEffects();
+    }
+
+    function getNeonTextShadow(color, intensity) {
+      if (!AppState.neon) return 'none';
+      const factor = intensity / 100;
+      return `
+        0 0 ${4 * factor}px #fff,
+        0 0 ${12 * factor}px ${color},
+        0 0 ${24 * factor}px ${color},
+        0 0 ${48 * factor}px ${color}
+      `;
+    }
+
+    function updateEffects() {
+      const glow = getNeonTextShadow(AppState.textColor, AppState.neonIntensity);
+      previewText.style.textShadow = glow;
+      fullText.style.textShadow = glow;
+    }
+
+    /* =========================================================
+       Smooth 60FPS Animation Loop (Scroll & Blink)
+       ========================================================= */
+    let lastTime = performance.now();
+    let blinkTimer = 0;
+    let blinkVisible = true;
+
+    function animateLED(currentTime) {
+      const dt = (currentTime - lastTime) / 1000;
+      lastTime = currentTime;
+
+      // 1. Blink Effect Animation
+      if (AppState.blink) {
+        blinkTimer += dt;
+        if (blinkTimer > 0.4) { // blink interval
+          blinkVisible = !blinkVisible;
+          blinkTimer = 0;
+          previewText.style.opacity = blinkVisible ? '1' : '0.1';
+          fullText.style.opacity = blinkVisible ? '1' : '0.1';
+        }
+      } else {
+        previewText.style.opacity = '1';
+        fullText.style.opacity = '1';
+        blinkTimer = 0;
+        blinkVisible = true;
+      }
+
+      // 2. Smooth Scrolling Text Animation
+      const activeTrack = AppState.isFullscreen ? fullTrack : previewTrack;
+      const activeScreen = AppState.isFullscreen ? fullScreenArea : previewScreen;
+
+      if (AppState.direction !== 'stop') {
+        const moveDelta = (AppState.speed * 45) * dt; // speed scale factor
+
+        if (AppState.direction === 'left') {
+          AppState.scrollX -= moveDelta;
+          const textWidth = activeTrack.scrollWidth;
+          if (AppState.scrollX < -textWidth - 50) {
+            AppState.scrollX = activeScreen.clientWidth;
+          }
+        } else if (AppState.direction === 'right') {
+          AppState.scrollX += moveDelta;
+          const textWidth = activeTrack.scrollWidth;
+          if (AppState.scrollX > activeScreen.clientWidth + 50) {
+            AppState.scrollX = -textWidth;
+          }
+        }
+
+        previewTrack.style.transform = `translateX(${AppState.scrollX}px)`;
+        fullTrack.style.transform = `translateX(${AppState.scrollX}px)`;
+      } else {
+        // Centered stationary text
+        previewTrack.style.transform = 'translateX(0px)';
+        fullTrack.style.transform = 'translateX(0px)';
+      }
+
+      requestAnimationFrame(animateLED);
+    }
+
+    // Initialize display states and start animation loop
+    updateDisplayTexts();
+    updateFontStyles();
+    updateColors();
+    updateEffects();
+    requestAnimationFrame(animateLED);
+
+    /* =========================================================
+       Fullscreen & Immersive Mode Controller
+       ========================================================= */
+    function enterFullscreenMode() {
+      AppState.isFullscreen = true;
+      AppState.scrollX = 0;
+      fullscreenOverlay.classList.add('active');
+
+      // Adjust fullText font size dynamically for fullscreen
+      fullText.style.fontSize = '18vh';
+
+      // Request Web Fullscreen API
+      const docElm = document.documentElement;
+      if (docElm.requestFullscreen) {
+        docElm.requestFullscreen().catch(err => console.log(err));
+      } else if (docElm.webkitRequestFullScreen) {
+        docElm.webkitRequestFullScreen();
+      }
+
+      // Try Screen Orientation Lock to Landscape
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(() => {
+          // If unsupported or blocked, add CSS rotate class if portrait
+          if (window.innerHeight > window.innerWidth) {
+            fullscreenOverlay.classList.add('rotate-fallback');
+          }
+        });
+      } else {
+        if (window.innerHeight > window.innerWidth) {
+          fullscreenOverlay.classList.add('rotate-fallback');
+        }
+      }
+    }
+
+    function exitFullscreenMode() {
+      AppState.isFullscreen = false;
+      AppState.scrollX = 0;
+      fullscreenOverlay.classList.remove('active', 'rotate-fallback');
+
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(err => console.log(err));
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+
+      if (screen.orientation && screen.orientation.unlock) {
+        screen.orientation.unlock();
+      }
+    }
+
+    startFullscreenBtn.addEventListener('click', enterFullscreenMode);
+
+    // Click/Tap anywhere on Fullscreen to smoothly return to Settings
+    fullscreenOverlay.addEventListener('click', (e) => {
+      exitFullscreenMode();
+    });
+
+    // Handle ESC key or native browser back/exit fullscreen events
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        AppState.isFullscreen = false;
+        fullscreenOverlay.classList.remove('active', 'rotate-fallback');
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (AppState.isFullscreen && window.innerHeight > window.innerWidth) {
+        fullscreenOverlay.classList.add('rotate-fallback');
+      } else {
+        fullscreenOverlay.classList.remove('rotate-fallback');
+      }
+    });
+  </script>
+</body>
+</html>
